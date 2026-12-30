@@ -1,0 +1,11 @@
+2026-12-28T17:50:32+07:00 | Windows-11-10.0.26300-SP0 | Python 3.14.3 | BTLec1
+python -B -m lab.api_demo
+Loopback http://127.0.0.1:63813 POST /api/register, simulated wait = 100 ms
+traditional email: POSTs=1 blocked=0 HTTP=422
+local email: POSTs=0 blocked=1 HTTP=None
+local username: POSTs=0 blocked=1 HTTP=None
+local mismatch: POSTs=0 blocked=1 HTTP=None
+local valid: POSTs=1 blocked=0 HTTP=200
+Direct POST /api/register HTTP=422 errors=['confirm_password', 'email', 'password', 'username']
+Direct POST /api/register HTTP=422 errors=['email']
+Direct POST /api/register HTTP=400 errors=['form']

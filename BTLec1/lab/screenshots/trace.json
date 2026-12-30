@@ -1,0 +1,67 @@
+[
+  {
+    "image": "form",
+    "arrived": 1,
+    "mode": "traditional",
+    "delay_ms": 300,
+    "sent": 1,
+    "blocked": 0,
+    "arrival_id": 1,
+    "sent_at": "2026-12-14T13:23:38.452Z",
+    "received_at": "2026-12-14T13:23:38.764Z",
+    "http_ms": 311.70000000298023,
+    "processing_ms": 0.0403,
+    "status": 200,
+    "error_fields": [],
+    "feedback_ms": 312.5
+  },
+  {
+    "image": "client",
+    "arrived": 0,
+    "mode": "local",
+    "delay_ms": 300,
+    "sent": 0,
+    "blocked": 1,
+    "arrival_id": null,
+    "sent_at": null,
+    "received_at": null,
+    "http_ms": null,
+    "processing_ms": null,
+    "status": null,
+    "error_fields": [
+      "email"
+    ],
+    "feedback_ms": 0.5
+  },
+  {
+    "image": "server",
+    "arrived": 1,
+    "mode": "traditional",
+    "delay_ms": 300,
+    "sent": 1,
+    "blocked": 0,
+    "arrival_id": 2,
+    "sent_at": "2026-12-14T13:23:39.725Z",
+    "received_at": "2026-12-14T13:23:40.032Z",
+    "http_ms": 306.80000000447035,
+    "processing_ms": 0.0279,
+    "status": 422,
+    "error_fields": [
+      "email"
+    ],
+    "feedback_ms": 307.29999999701977
+  },
+  {
+    "image": "direct-api",
+    "status": 422,
+    "body": {
+      "arrival_id": 3,
+      "delay_ms": 300,
+      "errors": {
+        "email": "Email cần có dạng ten@example.org."
+      },
+      "ok": false,
+      "processing_ms": 0.034
+    }
+  }
+]

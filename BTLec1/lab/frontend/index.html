@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab 01 · Độ trễ khi đăng ký</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#08665d"/>
+      <path d="M6 23h8l5-13 6 24 5-11h8" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+    <div><div class="eyebrow">INT1405 &nbsp; / &nbsp; LAB 01</div><h1>Độ trễ khi đăng ký</h1></div>
+    <div class="note">Chỉ thử dữ liệu mẫu<br>Không lưu tài khoản</div>
+  </header>
+  <section class="settings" aria-label="Cấu hình thử nghiệm">
+    <div class="modes" role="group" aria-label="Chế độ kiểm tra">
+      <button type="button" id="traditional" aria-pressed="true">Traditional Network</button>
+      <button type="button" id="local" aria-pressed="false">Latency Hiding</button>
+    </div>
+    <label for="delay">Độ trễ mô phỏng</label>
+    <select id="delay"><option value="100">100 ms</option><option value="300" selected>300 ms</option><option value="500">500 ms</option></select>
+  </section>
+  <div class="panels">
+    <form id="register" novalidate autocomplete="off">
+      <div class="heading"><h2>Thông tin đăng ký</h2><button type="button" id="sample">Điền mẫu</button></div>
+      <label for="username">Tên người dùng</label>
+      <input id="username" name="username" placeholder="ngocanh" aria-describedby="username-error">
+      <small id="username-error"></small>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="anh@example.org" aria-describedby="email-error">
+      <small id="email-error"></small>
+      <label for="password">Mật khẩu</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" aria-describedby="password-error">
+      <small id="password-error"></small>
+      <label for="confirm_password">Xác nhận mật khẩu</label>
+      <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" aria-describedby="confirm_password-error">
+      <small id="confirm_password-error"></small>
+      <button type="submit" id="submit">Kiểm tra đăng ký <span aria-hidden="true">→</span></button>
+    </form>
+    <section id="metrics" aria-label="Kết quả trong phiên">
+      <div class="heading"><h2>Kết quả trong phiên</h2><button type="button" id="reset">Đặt lại</button></div>
+      <div class="counts">
+        <div>Lượt thử<b id="attempts">0</b></div><div>Đã gửi<b id="sent">0</b></div>
+        <div>Đã chặn<b id="blocked">0</b></div><div>Server nhận<b id="received">0</b></div>
+      </div>
+      <div id="result" role="status" aria-live="polite"><strong id="status"></strong><div id="message"></div></div>
+      <dl>
+        <div><dt>Phản hồi tại giao diện</dt><dd id="feedback">—</dd></div>
+        <div><dt>Thời gian HTTP</dt><dd id="http">—</dd></div>
+        <div><dt>Xử lý của Server</dt><dd id="processing">—</dd></div>
+        <div><dt>Gửi (UTC)</dt><dd id="send-time">—</dd></div>
+        <div><dt>Nhận (UTC)</dt><dd id="receive-time">—</dd></div>
+      </dl>
+    </section>
+  </div>
+  <footer>Bộ đếm gộp cả hai chế độ. Server nhận được tính theo phản hồi có mã tiếp nhận.</footer>
+</main>
+</body>
+</html>

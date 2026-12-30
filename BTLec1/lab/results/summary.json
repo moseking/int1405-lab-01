@@ -1,0 +1,315 @@
+{
+  "environment": {
+    "start_utc": "2026-12-14T13:22:41.500260+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.14.3",
+    "flask": "3.1.3",
+    "playwright": "1.66.0",
+    "channel": "chrome",
+    "browser_version": "158.0.8127.109",
+    "repeats_per_case_mode_delay": 5,
+    "simulated_delay_ms": [
+      100,
+      300,
+      500
+    ],
+    "host": "127.0.0.1",
+    "serial": true,
+    "finish_utc": "2026-12-14T13:23:25.661382+00:00"
+  },
+  "overall": {
+    "traditional": {
+      "attempts": 75,
+      "sent": 75,
+      "blocked": 0,
+      "arrived": 75,
+      "browser_posts": 75,
+      "invalid_sent": 60,
+      "feedback_ms": 308.97199999958275,
+      "invalid_feedback_ms": 308.8983333326876,
+      "valid_feedback_ms": 309.26666666716335,
+      "http_ms": 308.3159999994437,
+      "invalid_http_ms": 308.25499999932947,
+      "processing_ms": 0.034232
+    },
+    "local": {
+      "attempts": 75,
+      "sent": 15,
+      "blocked": 60,
+      "arrived": 15,
+      "browser_posts": 15,
+      "invalid_sent": 0,
+      "feedback_ms": 61.94266666690508,
+      "invalid_feedback_ms": 0.24000000034769375,
+      "valid_feedback_ms": 308.75333333313466,
+      "http_ms": 308.10666666775944,
+      "invalid_http_ms": null,
+      "processing_ms": 0.028746666666666663
+    },
+    "difference": {
+      "unnecessary_posts_avoided": 60,
+      "feedback_ms": 247.02933333267765,
+      "invalid_feedback_ms": 308.6583333323399
+    }
+  },
+  "by_delay": {
+    "100": {
+      "traditional": {
+        "attempts": 25,
+        "sent": 25,
+        "blocked": 0,
+        "arrived": 25,
+        "browser_posts": 25,
+        "invalid_sent": 20,
+        "feedback_ms": 108.90799999922514,
+        "invalid_feedback_ms": 108.78499999865889,
+        "valid_feedback_ms": 109.40000000149011,
+        "http_ms": 108.11599999934435,
+        "invalid_http_ms": 108.05999999940396,
+        "processing_ms": 0.039888
+      },
+      "local": {
+        "attempts": 25,
+        "sent": 5,
+        "blocked": 20,
+        "arrived": 5,
+        "browser_posts": 5,
+        "invalid_sent": 0,
+        "feedback_ms": 21.64400000035763,
+        "invalid_feedback_ms": 0.25500000044703486,
+        "valid_feedback_ms": 107.2,
+        "http_ms": 106.55999999940396,
+        "invalid_http_ms": null,
+        "processing_ms": 0.02938
+      },
+      "difference": {
+        "unnecessary_posts_avoided": 20,
+        "feedback_ms": 87.26399999886752,
+        "invalid_feedback_ms": 108.52999999821185
+      }
+    },
+    "300": {
+      "traditional": {
+        "attempts": 25,
+        "sent": 25,
+        "blocked": 0,
+        "arrived": 25,
+        "browser_posts": 25,
+        "invalid_sent": 20,
+        "feedback_ms": 309.2840000000596,
+        "invalid_feedback_ms": 309.275,
+        "valid_feedback_ms": 309.320000000298,
+        "http_ms": 308.599999999702,
+        "invalid_http_ms": 308.59499999955295,
+        "processing_ms": 0.029712000000000002
+      },
+      "local": {
+        "attempts": 25,
+        "sent": 5,
+        "blocked": 20,
+        "arrived": 5,
+        "browser_posts": 5,
+        "invalid_sent": 0,
+        "feedback_ms": 62.16,
+        "invalid_feedback_ms": 0.2800000004470348,
+        "valid_feedback_ms": 309.6799999982119,
+        "http_ms": 308.92000000178814,
+        "invalid_http_ms": null,
+        "processing_ms": 0.028499999999999998
+      },
+      "difference": {
+        "unnecessary_posts_avoided": 20,
+        "feedback_ms": 247.12400000005962,
+        "invalid_feedback_ms": 308.99499999955293
+      }
+    },
+    "500": {
+      "traditional": {
+        "attempts": 25,
+        "sent": 25,
+        "blocked": 0,
+        "arrived": 25,
+        "browser_posts": 25,
+        "invalid_sent": 20,
+        "feedback_ms": 508.72399999946356,
+        "invalid_feedback_ms": 508.63499999940393,
+        "valid_feedback_ms": 509.07999999970195,
+        "http_ms": 508.23199999928477,
+        "invalid_http_ms": 508.1099999990314,
+        "processing_ms": 0.033096
+      },
+      "local": {
+        "attempts": 25,
+        "sent": 5,
+        "blocked": 20,
+        "arrived": 5,
+        "browser_posts": 5,
+        "invalid_sent": 0,
+        "feedback_ms": 102.02400000035763,
+        "invalid_feedback_ms": 0.1850000001490116,
+        "valid_feedback_ms": 509.3800000011921,
+        "http_ms": 508.8400000020862,
+        "invalid_http_ms": null,
+        "processing_ms": 0.028359999999999996
+      },
+      "difference": {
+        "unnecessary_posts_avoided": 20,
+        "feedback_ms": 406.6999999991059,
+        "invalid_feedback_ms": 508.44999999925494
+      }
+    }
+  },
+  "by_case": {
+    "valid": {
+      "traditional": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 0,
+        "feedback_ms": 309.26666666716335,
+        "invalid_feedback_ms": null,
+        "valid_feedback_ms": 309.26666666716335,
+        "http_ms": 308.55999999990064,
+        "invalid_http_ms": null,
+        "processing_ms": 0.04613333333333333
+      },
+      "local": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 0,
+        "feedback_ms": 308.75333333313466,
+        "invalid_feedback_ms": null,
+        "valid_feedback_ms": 308.75333333313466,
+        "http_ms": 308.10666666775944,
+        "invalid_http_ms": null,
+        "processing_ms": 0.028746666666666663
+      }
+    },
+    "email": {
+      "traditional": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 15,
+        "feedback_ms": 308.7266666660706,
+        "invalid_feedback_ms": 308.7266666660706,
+        "valid_feedback_ms": null,
+        "http_ms": 308.006666666766,
+        "invalid_http_ms": 308.006666666766,
+        "processing_ms": 0.028720000000000002
+      },
+      "local": {
+        "attempts": 15,
+        "sent": 0,
+        "blocked": 15,
+        "arrived": 0,
+        "browser_posts": 0,
+        "invalid_sent": 0,
+        "feedback_ms": 0.2599999999006589,
+        "invalid_feedback_ms": 0.2599999999006589,
+        "valid_feedback_ms": null,
+        "http_ms": null,
+        "invalid_http_ms": null,
+        "processing_ms": null
+      }
+    },
+    "username": {
+      "traditional": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 15,
+        "feedback_ms": 309.63999999910595,
+        "invalid_feedback_ms": 309.63999999910595,
+        "valid_feedback_ms": null,
+        "http_ms": 309.13333333184323,
+        "invalid_http_ms": 309.13333333184323,
+        "processing_ms": 0.035
+      },
+      "local": {
+        "attempts": 15,
+        "sent": 0,
+        "blocked": 15,
+        "arrived": 0,
+        "browser_posts": 0,
+        "invalid_sent": 0,
+        "feedback_ms": 0.2599999999006589,
+        "invalid_feedback_ms": 0.2599999999006589,
+        "valid_feedback_ms": null,
+        "http_ms": null,
+        "invalid_http_ms": null,
+        "processing_ms": null
+      }
+    },
+    "mismatch": {
+      "traditional": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 15,
+        "feedback_ms": 308.2999999990066,
+        "invalid_feedback_ms": 308.2999999990066,
+        "valid_feedback_ms": null,
+        "http_ms": 307.6800000006954,
+        "invalid_http_ms": 307.6800000006954,
+        "processing_ms": 0.03078
+      },
+      "local": {
+        "attempts": 15,
+        "sent": 0,
+        "blocked": 15,
+        "arrived": 0,
+        "browser_posts": 0,
+        "invalid_sent": 0,
+        "feedback_ms": 0.24666666686534883,
+        "invalid_feedback_ms": 0.24666666686534883,
+        "valid_feedback_ms": null,
+        "http_ms": null,
+        "invalid_http_ms": null,
+        "processing_ms": null
+      }
+    },
+    "multiple": {
+      "traditional": {
+        "attempts": 15,
+        "sent": 15,
+        "blocked": 0,
+        "arrived": 15,
+        "browser_posts": 15,
+        "invalid_sent": 15,
+        "feedback_ms": 308.9266666665673,
+        "invalid_feedback_ms": 308.9266666665673,
+        "valid_feedback_ms": null,
+        "http_ms": 308.1999999980132,
+        "invalid_http_ms": 308.1999999980132,
+        "processing_ms": 0.030526666666666664
+      },
+      "local": {
+        "attempts": 15,
+        "sent": 0,
+        "blocked": 15,
+        "arrived": 0,
+        "browser_posts": 0,
+        "invalid_sent": 0,
+        "feedback_ms": 0.19333333472410838,
+        "invalid_feedback_ms": 0.19333333472410838,
+        "valid_feedback_ms": null,
+        "http_ms": null,
+        "invalid_http_ms": null,
+        "processing_ms": null
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+test_direct_probe (test_browser.BrowserTests.test_direct_probe) ... ok
+test_local_blocks_all_invalid_cases (test_browser.BrowserTests.test_local_blocks_all_invalid_cases) ... ok
+test_local_short_password_only (test_browser.BrowserTests.test_local_short_password_only) ... ok
+test_offline_after_load (test_browser.BrowserTests.test_offline_after_load) ... ok
+test_traditional_sends_invalid (test_browser.BrowserTests.test_traditional_sends_invalid) ... ok
+test_valid_both_modes_and_reset (test_browser.BrowserTests.test_valid_both_modes_and_reset) ... ok
+test_all_fields_invalid (test_server.ServerTests.test_all_fields_invalid) ... ok
+test_blank_username (test_server.ServerTests.test_blank_username) ... ok
+test_delay_must_be_supported_integer (test_server.ServerTests.test_delay_must_be_supported_integer) ... ok
+test_direct_http_ignores_client_claims (test_server.ServerTests.test_direct_http_ignores_client_claims) ... ok
+test_invalid_email (test_server.ServerTests.test_invalid_email) ... ok
+test_malformed_json (test_server.ServerTests.test_malformed_json) ... ok
+test_missing_fields (test_server.ServerTests.test_missing_fields) ... ok
+test_password_mismatch (test_server.ServerTests.test_password_mismatch) ... ok
+test_short_password (test_server.ServerTests.test_short_password) ... ok
+test_valid (test_server.ServerTests.test_valid) ... ok
+test_wrong_media_type (test_server.ServerTests.test_wrong_media_type) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 13.290s
+
+OK
