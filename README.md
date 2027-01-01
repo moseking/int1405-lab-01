@@ -1,6 +1,6 @@
 # INT1405 · Chương 01 — Client-Server Form-Validation Split Layout
 
-[Mã nguồn](BTLec1/lab/) · [Thuyết minh Word](BTLec1/reports/Lecture01_Thuyet_Minh_Lab.docx) · [Hướng dẫn chi tiết](BTLec1/README.md) · [Vết demo](BTLec1/verification/demo.log) · [Ảnh chạy](BTLec1/verification/powershell.png)
+[Bài tập lý thuyết](BTLec1/Lect1_BTLyThuyet.docx) · [Mã nguồn](BTLec1/lab/) · [Lab Report](BTLec1/reports/Lecture01_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec1/README.md) · [Vết demo](BTLec1/verification/demo.log) · [Ảnh chạy](BTLec1/verification/powershell.png)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -63,9 +63,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m lab.api_demo
 ~~~
 
-### Ảnh chụp màn hình khi chạy
+### Chạy demo trên PowerShell
 
-![Kết quả chạy chương 01 trên PowerShell](BTLec1/verification/powershell.png)
+Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
+
+![So sánh số POST ở hai chế độ trên PowerShell](BTLec1/verification/powershell.png)
 
 Flask nhận một POST khi email sai ở chế độ truyền thống. Với kiểm tra tại trình duyệt, cùng lỗi đó bị chặn trước khi gửi.
 
@@ -79,7 +81,7 @@ Flask nhận một POST khi email sai ở chế độ truyền thống. Với ki
 .\.venv\Scripts\python.exe -B -m unittest discover -s lab/tests -v
 ~~~
 
-Bộ kiểm thử có **19/19 ca đạt**. [Nhật ký kiểm thử](BTLec1/verification/tests.log)
+Bộ kiểm thử có **19/19 ca đạt**. [Nhật ký kiểm thử](BTLec1/verification/tests.log) · [Kết quả 19 kiểm thử](BTLec1/verification/powershell-tests.png)
 
 ### Tiêu chí và minh chứng
 

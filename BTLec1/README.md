@@ -2,7 +2,7 @@
 
 **Attendance · Lab 01**
 
-[Thuyết minh theo rubric](reports/Lecture01_Thuyet_Minh_Lab.docx) · [Vết chạy](verification/demo.log) · [Ảnh log](verification/trace.png)
+[Lab Report theo rubric](reports/Lecture01_Lab_Report.docx) · [Vết chạy](verification/demo.log) · [Ảnh PowerShell](verification/powershell.png)
 
 Đo số lần trình duyệt phải chờ phản hồi khi đăng ký. So sánh cùng một biểu mẫu với hai chế độ gửi mọi yêu cầu và chặn lỗi định dạng ngay trên máy người dùng.
 
@@ -33,11 +33,11 @@ Kiểm tra sớm giảm thời gian chờ khi có lỗi định dạng. Mức gi
 
 Các ví dụ bên dưới dùng cửa sổ PowerShell mới tại thư mục được chỉ định. Thư mục verification lưu lần chạy theo bảng chấm. Các log cũ được giữ để đối chiếu.
 
-**Mục tiêu.** Dùng một biểu mẫu đăng ký để đo chi phí chờ máy chủ thông báo lỗi và số lượt gửi tránh được khi JavaScript kiểm tra trước. [Bài lý thuyết](Lect1_BTLyThuyet.docx) trả lời bốn câu ôn tập. [Thuyết minh Lab](reports/Lecture01_Thuyet_Minh_Lab.docx) và [báo cáo đo hiệu năng](reports/Lecture01_Lab_Report.docx) trình bày cách triển khai và kết quả đo.
+[Bài tập lý thuyết](Lect1_BTLyThuyet.docx) gồm bốn câu ôn tập. [Lab Report](reports/Lecture01_Lab_Report.docx) trình bày thiết kế, hướng dẫn chạy, kết quả kiểm thử và số liệu của 150 lượt đo.
 
 ## Chạy trên Windows PowerShell
 
-Dùng Python 3.11 trở lên. Lần chạy được ghi trong báo cáo dùng Windows 11 x64, Python 3.14.3, Flask 3.1.3, Playwright 1.66.0 và Chrome 158. Chỉ cần kết nối Internet lúc cài các gói nếu máy chưa có sẵn. Các tệp HTML, CSS và JavaScript được phục vụ tại máy.
+Dùng Python 3.11 trở lên. Lần đo hiệu năng dùng Windows 11 x64, Python 3.14.3, Flask 3.1.3, Playwright 1.66.0 và Chrome 158. Chỉ cần kết nối Internet lúc cài các gói nếu máy chưa có sẵn. Các tệp HTML, CSS và JavaScript được phục vụ tại máy.
 
 ~~~powershell
 # Mở PowerShell tại BTLec1
@@ -78,7 +78,7 @@ Import-Csv .\lab\results\latest\comparison.csv | Format-Table delay_ms,mode,sent
 Get-Content -Raw .\lab\results\latest\summary.json | ConvertFrom-Json | Select-Object -ExpandProperty overall | ConvertTo-Json -Depth 5
 ~~~
 
-Kết quả mới vào `lab/results/latest` và `lab/screenshots/latest`. Tùy chọn `--out` của hai mô-đun nhận một thư mục khác nếu muốn giữ nhiều lần chạy. Các tệp nằm ngay trong `results` và `screenshots` là bằng chứng dùng cho báo cáo.
+Kết quả mới vào `lab/results/latest` và `lab/screenshots/latest`. Tùy chọn `--out` của hai mô-đun nhận một thư mục khác nếu muốn giữ nhiều lần chạy. Các tệp nằm ngay trong `results` và `screenshots` là dữ liệu và ảnh minh chứng của lần đo đã lưu.
 
 ## Kiến trúc và API
 
@@ -118,7 +118,7 @@ Trong bộ thử này, giảm 60/75 POST (80%) do bốn tình huống sai trên 
 | Vị trí | Nội dung |
 |---|---|
 | `Lect1_BTLyThuyet.docx` | Bốn câu hỏi, ví dụ, kết luận và bảng ôn tập |
-| `reports/Lecture01_Lab_Report.docx` | Báo cáo, sơ đồ, ảnh, số đo và tám giả định sai |
+| [Lab Report](reports/Lecture01_Lab_Report.docx) | Kiến trúc, hướng dẫn chạy, kiểm thử và so sánh hai chế độ |
 | `lab/backend/server.py`, `lab/frontend/` | Flask và giao diện HTML, CSS, JavaScript |
 | `lab/browser.py`, `lab/tests/` | Bộ dữ liệu, trình duyệt, máy chủ tạm và 19 kiểm thử |
 | `lab/benchmark.py`, `lab/evidence.py` | Đo hiệu năng và chụp minh chứng riêng |
@@ -137,5 +137,5 @@ Nguồn là Lect01_Overview.pdf (tài liệu môn học). Tính trang bìa là t
 - [x] **Openness & The Separation Principle**, trang 7. Chính sách, cơ chế, giao diện và thay thế thành phần.
 - [x] **Self-Management** và **Astrolabe**, trang 17–18. Giám sát, tổng hợp phân cấp, phân tích và hành động.
 - [x] **Architecting Latency Hiding**, trang 21. Biểu mẫu phía máy chủ, kiểm tra trước tại trình duyệt, xác minh độc lập và đo hai chế độ.
-- [x] **8 False Assumptions**, trang 9. Mục 6 của báo cáo phân biệt tác động trực tiếp, gián tiếp và các giả định ngoài phạm vi.
+- [x] **8 False Assumptions**, trang 9. Với email sai, trình duyệt tránh một vòng gửi và nhận. Độ trễ mô phỏng càng cao, người dùng càng tiết kiệm thời gian chờ. Xem [số liệu ở ba mức trễ](lab/results/comparison.csv).
 - [x] **Kiểm chứng**. Có nhật ký kiểm thử, dữ liệu gốc, bảng, biểu đồ, ảnh chụp thật và hướng dẫn demo.
