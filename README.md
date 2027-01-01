@@ -1,6 +1,6 @@
 # INT1405 · Chương 01 — Client-Server Form-Validation Split Layout
 
-[Bài tập lý thuyết](BTLec1/Lect1_BTLyThuyet.docx) · [Mã nguồn](BTLec1/lab/) · [Lab Report](BTLec1/reports/Lecture01_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec1/README.md) · [Vết demo](BTLec1/verification/demo.log) · [Ảnh chạy](BTLec1/verification/powershell.png)
+[Bài tập lý thuyết](BTLec1/Lect1_BTLyThuyet.docx) · [Mã nguồn](BTLec1/lab/) · [Lab Report](BTLec1/reports/Lecture01_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec1/README.md) · [Vết demo](BTLec1/verification/demo.log) · [Xem 9 ảnh](#minh-chứng-thực-nghiệm)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -63,25 +63,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m lab.api_demo
 ~~~
 
-### Chạy demo trên PowerShell
-
-Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
-
-![So sánh số POST ở hai chế độ trên PowerShell](BTLec1/verification/powershell.png)
-
-Flask nhận một POST khi email sai ở chế độ truyền thống. Với kiểm tra tại trình duyệt, cùng lỗi đó bị chặn trước khi gửi.
-
-[Mở giao diện đăng ký](BTLec1/lab/screenshots/form.png) · [Thử gửi trực tiếp tới Flask](BTLec1/lab/screenshots/direct-api.png)
-
-![Phản hồi của biểu mẫu](BTLec1/lab/screenshots/client.png)
-
 ### Kiểm thử
 
 ~~~powershell
 .\.venv\Scripts\python.exe -B -m unittest discover -s lab/tests -v
 ~~~
 
-Bộ kiểm thử có **19/19 ca đạt**. [Nhật ký kiểm thử](BTLec1/verification/tests.log) · [Kết quả 19 kiểm thử](BTLec1/verification/powershell-tests.png)
+Bộ kiểm thử có **19/19 ca đạt**. [Nhật ký kiểm thử](BTLec1/verification/tests.log)
 
 ### Tiêu chí và minh chứng
 
@@ -94,3 +82,49 @@ Bộ kiểm thử có **19/19 ca đạt**. [Nhật ký kiểm thử](BTLec1/veri
 ### Giới hạn
 
 Kiểm tra sớm giảm thời gian chờ khi có lỗi định dạng. Mức giảm phụ thuộc tỷ lệ dữ liệu sai. Độ trễ được chèn trên loopback, chưa đại diện cho WAN. Ứng dụng không lưu tài khoản. Quyết định cuối cùng luôn thuộc máy chủ.
+
+### Minh chứng thực nghiệm
+
+Trong ảnh PowerShell, lệnh `python` sử dụng trình thông dịch của môi trường ảo đã cài ở bước trên.
+
+#### Kiểm tra biểu mẫu
+
+![Đăng ký hợp lệ](BTLec1/lab/screenshots/form.png)
+
+**Hình 1.** Máy chủ nhận một POST và trả HTTP 200 cho biểu mẫu hợp lệ.
+
+![Kiểm tra tại máy chủ](BTLec1/lab/screenshots/server.png)
+
+**Hình 2.** Ở chế độ truyền thống, email sai vẫn đi qua mạng. Máy chủ trả HTTP 422.
+
+![Chặn lỗi tại trình duyệt](BTLec1/lab/screenshots/client.png)
+
+**Hình 3.** Với Latency Hiding, trình duyệt chặn email sai trước khi gửi HTTP.
+
+![Chi tiết lỗi email](BTLec1/lab/screenshots/client-detail.png)
+
+**Hình 4.** Ô email báo lỗi ngay tại chỗ. Bộ đếm ghi một lượt bị chặn và máy chủ nhận 0 yêu cầu.
+
+#### Yêu cầu gửi tới Flask
+
+![Gửi thẳng đến API](BTLec1/lab/screenshots/direct-api.png)
+
+**Hình 5.** Dù bên gửi tự khai validated = true, Flask vẫn kiểm tra email và trả HTTP 422.
+
+![So sánh hai chế độ](BTLec1/verification/powershell.png)
+
+**Hình 6.** Với cùng lỗi email, chế độ truyền thống gửi một POST, còn kiểm tra tại trình duyệt gửi 0 POST.
+
+![Nhật ký phản hồi HTTP](BTLec1/verification/trace.png)
+
+**Hình 7.** Dữ liệu hợp lệ nhận 200, các trường sai nhận 422 và yêu cầu sai cấu trúc nhận 400.
+
+#### Độ trễ và kiểm thử
+
+![Biểu đồ thời gian phản hồi](BTLec1/lab/results/feedback.png)
+
+**Hình 8.** Ở mức trễ mô phỏng 300 ms, thời gian phản hồi trung bình giảm từ 309,28 ms xuống 62,16 ms khi trình duyệt kiểm tra trước.
+
+![Kết quả kiểm thử biểu mẫu](BTLec1/verification/powershell-tests.png)
+
+**Hình 9.** Cả 19 ca kiểm thử đều đạt, gồm cả các yêu cầu gửi trực tiếp đến API.
